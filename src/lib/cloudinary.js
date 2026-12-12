@@ -18,7 +18,13 @@ const FOLDER = 'powercare/reports';
 export function uploadImage(buffer, name) {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
-      { folder: FOLDER, public_id: name, resource_type: 'image', overwrite: false },
+      {
+  folder: FOLDER,
+  public_id: name,
+  resource_type: 'image',
+  overwrite: false,
+  allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
+},
       (err, uploaded) => {
         if (err) {
           reject(err);
