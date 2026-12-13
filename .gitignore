@@ -11,3 +11,5 @@ uploads/
 .claude/
 CLAUDE.md
 KICKOFF_PROMPT.md
+
+.env.test
