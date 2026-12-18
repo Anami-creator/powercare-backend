@@ -1,0 +1,21 @@
+﻿services:
+  db:
+    image: postgres:16-alpine
+    container_name: powercare-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: powercare
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: powercare
+    ports:
+      - "5433:5432"
+    volumes:
+      - powercare_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U powercare -d powercare"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  powercare_pgdata:
